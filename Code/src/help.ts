@@ -9,7 +9,7 @@
 namespace Help {
 
     const README_URL = 'README.md';
-    const GITHUB_README = 'https://github.com/darozak/Advolition#readme';
+    const GITHUB_README = 'https://github.com/DarwinRiver/Advolition#readme';
     let loaded = false;
     // Sections for people changing the game rather than playing it, shown folded.
     const FOLDED = ['What changed for robot programs', 'Tuning the game', 'Building from source'];
