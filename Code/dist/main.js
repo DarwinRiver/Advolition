@@ -37,6 +37,7 @@ var battleRobots = [];
 var gameSpeed = 1; // 0 means as fast as possible
 var isPaused = false;
 var skipFrom = -1; // while skipping to the next event: the feed's length when the skip began
+var battleKind = 'workshop'; // 'sample' for "Watch a battle", 'workshop' for Start battle (for PlayStats)
 // ---------------------------------------------------------------------------
 // Screens.
 // ---------------------------------------------------------------------------
@@ -45,6 +46,7 @@ function showScreen() {
     if (screen === 'shop' || screen === 'pit')
         screen = 'workshop'; // the workshop's earlier names
     const name = ['home', 'workshop', 'arena', 'help', 'tournament'].includes(screen) ? screen : 'home';
+    PlayStats.track('screen', { name: name });
     // (Sections are named "screen-..." so the browser doesn't also scroll to them.)
     document.querySelectorAll('.screen').forEach(s => s.hidden = s.id !== 'screen-' + name);
     document.querySelectorAll('nav a[data-screen]').forEach(a => a.classList.toggle('active', a.dataset.screen === name));
@@ -83,6 +85,7 @@ async function watchSampleBattle() {
     }
     if (location.hash !== '#arena')
         location.hash = '#arena';
+    battleKind = 'sample';
     runGame();
 }
 function startBattle() {
@@ -92,6 +95,7 @@ function startBattle() {
         return;
     if (location.hash !== '#arena')
         location.hash = '#arena'; // shows the arena (and stops any old game)
+    battleKind = 'workshop';
     runGame();
 }
 // ---------------------------------------------------------------------------
@@ -156,6 +160,9 @@ async function runGame() {
     currentGame = game;
     lastGame = game;
     updateArenaControls();
+    const started = performance.now();
+    const kind = battleKind;
+    PlayStats.track('battle_start', { kind: kind, skipped: skipped.length, ...PlayStats.describeRobots(battleRobots) });
     // Game loop: every 10 ms, play gameSpeed ticks and draw the last one. At
     // Max speed (gameSpeed 0), play as many ticks as fit in 30 ms. "Skip to
     // the next event" plays at Max speed, without drawing, until the next kill
@@ -196,6 +203,11 @@ async function runGame() {
             // Game over: the final screen stays up and the programs are stopped.
             game.stop();
             updateArenaControls();
+            const scores = game.arena.robots.map((r, i) => game.arena.getScore(i)).sort((a, b) => b - a);
+            const count = (k) => game.events_feed.filter(e => e.kind === k).length;
+            PlayStats.track('battle_end', { kind: kind, robots: scores.length, scores: scores,
+                kills: count('kill'), raids: count('raid'), seconds: Math.round((performance.now() - started) / 1000) });
+            PlayStats.askFeedback('battle_end', kind === 'sample' ? 'How was watching that battle?' : 'How was that battle?');
         }
     };
     step();
@@ -497,6 +509,7 @@ async function runMatchup(name, code, opponentFile, count = MATCHUP_GAMES) {
         empty.hidden = true;
     panel.hidden = false;
     panel.innerHTML = `<h3>Loading the opponents…</h3>`;
+    PlayStats.track('test_start', { opponent: opponentFile.replace(/\.js$/, ''), games: count, language: PlayStats.language(code) });
     // A trial run in the workshop shares the game's random numbers: let it finish first.
     await Workshop.trialsDone();
     if (runID != gameRunID) {

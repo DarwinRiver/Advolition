@@ -388,11 +388,13 @@ new MyRobot();
         });
         newButton.onclick = () => {
             if (slots[i].code && !confirm('Replace the robot in this slot with a new robot?')) return;
+            PlayStats.track('new_robot', { language: 'python' });
             setSlot(i, PY_TEMPLATE, 'New robot', 'A new robot from the template. Edit its code below. Python starts the first time it battles, which takes a few seconds.');
             openReview(i, true);
         };
         newJavaScript.onclick = () => {
             if (slots[i].code && !confirm('Replace the robot in this slot with a new JavaScript robot?')) return;
+            PlayStats.track('new_robot', { language: 'javascript' });
             setSlot(i, TEMPLATE, 'New JavaScript robot', 'A new JavaScript robot from the template. Edit its code below.');
             openReview(i, true);
         };
@@ -771,6 +773,7 @@ new Wanderer();`;
     export async function loadLesson(file: string) {
         const lesson = LESSONS.find(l => l.file === file);
         if (!lesson) return;
+        PlayStats.track('lesson_load', { lesson: file });
         const message = document.getElementById('workshop-message');
         const i = slots.findIndex(s => !s.code);
         if (i < 0) { if (message) message.textContent = 'All four slots are full. Clear one to load a tutorial lesson.'; return; }
@@ -853,6 +856,7 @@ new Wanderer();`;
         if (slots[i].code && views[i].editor.value !== views[i].shown) applyEdits(i);   // save what's in the editor
         const code = slots[i].code;
         if (!code) return;
+        PlayStats.track('card_save', { language: PlayStats.language(code) });
         const canvas = document.createElement('canvas');
         try { await Cards.draw(canvas, code); }
         catch (e) { setStatus(i, e instanceof Error ? e.message : String(e), 'error'); return; }
