@@ -18,7 +18,7 @@ Robots are programmed in Python. (They can also be written in JavaScript, and Py
 
 Every robot starts out the same. What sets them apart are their programs and the items they find and equip in the dungeon.
 
-You can play the most recent version of the game at https://darozak.github.io/Advolition/
+You can play the most recent version of the game at https://darwinriver.github.io/Advolition/
 
 ## Glossary
 - **Tick:** the game's clock. A game lasts 10,000 ticks. Every action takes some ticks: a step takes about (bulk + 1) ticks.
@@ -249,7 +249,7 @@ Starting positions are fair. Each nest is in the middle of its own quarter's hom
 **Freshly banked items are locked.** An item put down on a nest can only be taken by the nest's owner for the next 1,200 ticks. After that, anyone standing on the nest can take it (a raid). This stops loot from bouncing straight back and forth between rival nests. Picking an item up and putting it down again starts its 1,200 ticks over.
 
 ## Tutorial
-Seven tutorial robots teach robot programming one idea at a time. Each is a complete robot that plays a full game, and each adds one idea to the one before (lesson 0 is plain Python, for students new to programming), with notes at the top of its code explaining the new idea and suggesting things to try. Load them from the **Tutorial lessons** menu in the workshop, or read them in [`Samples/tutorial`](https://github.com/darozak/Advolition/tree/main/Samples/tutorial).
+Seven tutorial robots teach robot programming one idea at a time. Each is a complete robot that plays a full game, and each adds one idea to the one before (lesson 0 is plain Python, for students new to programming), with notes at the top of its code explaining the new idea and suggesting things to try. Load them from the **Tutorial lessons** menu in the workshop, or read them in [`Samples/tutorial`](https://github.com/DarwinRiver/Advolition/tree/main/Samples/tutorial).
 
 | Lesson | What it adds | Mean score |
 |---|---|---|
